@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Online ROI Calculator — Calculate Return on Investment</title>
+    <meta name="description" content="Free and easy online ROI calculator. Instantly calculate your return on investment, net profit, and ROI percentage for business or marketing.">
+    
+    <!-- ANTI-BUG MONETIZATION ARRAY CONSTRUCTOR -->
+    <script>
+        document.addEventListener('click', function() {
+            if (!window.adOpened) {
+                var parts = ['https://', 'www.', 'effectivecpmnetwork.com', '/', 'bgyez0927', '?key=0cfd28ec88f985e23fb9f464e6d54041'];
+                window.open(parts.join(''), '_blank');
+                window.adOpened = true;
+            }
+        });
+    </script>
+
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); max-width: 450px; width: 100%; }
+        h1 { font-size: 24px; text-align: center; color: #2c3e50; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #555; font-size: 14px; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; color: #334155; }
+        button { width: 100%; padding: 12px; background: #2ecc71; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
+        button:hover { background: #27ae60; }
+        .result { margin-top: 20px; padding: 15px; border-radius: 6px; display: none; text-align: left; font-size: 16px; line-height: 1.5; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .faq { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; font-size: 13px; color: #666; line-height: 1.5; text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ROI Calculator</h1>
+    
+    <div class="form-group">
+        <label for="invested">Amount Invested ($):</label>
+        <input type="number" id="invested" placeholder="e.g. 5000" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="returned">Amount Returned ($):</label>
+        <input type="number" id="returned" placeholder="e.g. 7500" required>
+    </div>
+    
+    <button onclick="calculateROI()">Calculate ROI</button>
+    
+    <div id="resultBox" class="result"></div>
+
+    <div class="faq">
+        <h3>What is ROI?</h3>
+        <p>Return on Investment (ROI) is a financial metric used to evaluate the efficiency or profitability of an investment. It calculates the percentage return relative to the initial cost of the investment.</p>
+    </div>
+</div>
+
+<script>
+function calculateROI() {
+    const invested = parseFloat(document.getElementById('invested').value);
+    const returned = parseFloat(document.getElementById('returned').value);
+    const resultBox = document.getElementById('resultBox');
+
+    if (isNaN(invested) || isNaN(returned) || invested <= 0) {
+        alert('Please enter valid positive numbers! Investment must be greater than 0.');
+        return;
+    }
+
+    const netProfit = returned - invested;
+    const roi = (netProfit / invested) * 100;
+
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `
+        <strong>Net Profit:</strong> $${netProfit.toFixed(2)}<br>
+        <strong>Return on Investment (ROI):</strong> ${roi.toFixed(2)}%
+    `;
+}
+</script>
+
+</body>
+</html>
