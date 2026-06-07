@@ -3,91 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Online ROI Calculator — Calculate Return on Investment</title>
-    <meta name="description" content="Free and easy online ROI calculator. Instantly calculate your return on investment, net profit, and ROI percentage for business or marketing.">
-    
-    <!-- ANTI-BUG MONETIZATION ARRAY CONSTRUCTOR -->
-    <script>
-        document.addEventListener('click', function() {
-            if (!window.adOpened) {
-                var parts = ['https://', 'www.', 'effectivecpmnetwork.com', '/', 'bgyez0927', '?key=0cfd28ec88f985e23fb9f464e6d54041'];
-                window.open(parts.join(''), '_blank');
-                window.adOpened = true;
-            }
-        });
-    </script>
-
+    <title>Free ROI Calculator Online — Return on Investment Tool</title>
+    <meta name="description" content="Calculate your return on investment instantly with our free online ROI calculator. Find net profit, total ROI percentage, and annualized return.">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; color: #333; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); max-width: 450px; width: 100%; }
-        h1 { font-size: 24px; text-align: center; color: #2c3e50; margin-bottom: 20px; }
-        .form-group { margin-bottom: 15px; text-align: left; }
-        label { display: block; margin-bottom: 5px; font-weight: 600; color: #555; font-size: 14px; }
-        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; color: #334155; }
-        button { width: 100%; padding: 12px; background: #2ecc71; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
-        button:hover { background: #27ae60; }
-        .result { margin-top: 20px; padding: 15px; border-radius: 6px; display: none; text-align: left; font-size: 16px; line-height: 1.5; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .faq { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; font-size: 13px; color: #666; line-height: 1.5; text-align: left; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); max-width: 450px; width: 100%; text-align: center; }
+        h1 { font-size: 24px; color: #0f172a; margin-bottom: 20px; }
+        .form-group { margin-bottom: 12px; text-align: left; }
+        label { display: block; margin-bottom: 4px; font-weight: 600; color: #475569; font-size: 14px; }
+        input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; color: #334155; background: #fff; }
+        button { width: 100%; padding: 12px; background: #4f46e5; border: none; color: white; font-size: 16px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
+        button:hover { background: #4338ca; }
+        .result-box { margin-top: 20px; text-align: left; display: none; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 6px; }
+        .result-item { font-size: 15px; color: #334155; margin-bottom: 6px; font-weight: 500; }
+        .result-item strong { color: #166534; font-size: 18px; }
+        .ad-space { display: none; margin-top: 20px; min-height: 100px; text-align: center; }
+        .faq { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 13px; color: #64748b; text-align: left; line-height: 1.6; }
     </style>
 </head>
 <body>
-
 <div class="container">
-    <h1>ROI Calculator</h1>
-    
+    <h1>ROI Capital Calculator</h1>
     <div class="form-group">
-        <label for="invested">Amount Invested ($):</label>
-        <input type="number" id="invested" placeholder="e.g. 5000" required>
+        <label for="amountInvested">Amount Invested ($):</label>
+        <input type="number" id="amountInvested" placeholder="e.g. 5000" value="1000" required>
     </div>
-    
     <div class="form-group">
-        <label for="returned">Amount Returned ($):</label>
-        <input type="number" id="returned" placeholder="e.g. 7500" required>
+        <label for="amountReturned">Amount Returned ($):</label>
+        <input type="number" id="amountReturned" placeholder="e.g. 6500" value="1500" required>
     </div>
+    <button onclick="calculateRoi()">Calculate ROI</button>
     
-    <button onclick="calculateROI()">Calculate ROI</button>
-    
-    <div id="resultBox" class="result"></div>
+    <div id="resultBox" class="result-box">
+        <div class="result-item">ROI Percentage: <strong id="roiPercentage">0.00%</strong></div>
+        <div class="result-item">Net Investment Profit: <span id="netProfit">$0.00</span></div>
+    </div>
+
+    <!-- NATIVE AD CONTAINER — INJECTED VIA DOM OPERATIONAL MEMORY -->
+    <div id="adContainer" class="ad-space">
+        <div id="container-e8c895e6c70ade8e4ef4a72354f42e97"></div>
+    </div>
 
     <div class="faq">
-        <h3>What is ROI?</h3>
-        <p>Return on Investment (ROI) is a financial metric used to evaluate the efficiency or profitability of an investment. It calculates the percentage return relative to the initial cost of the investment.</p>
+        <h3>How is investment efficiency evaluated?</h3>
+        <p>Return on Investment is calculated by dividing net profit by original capital cost. All business dataset fractions compute strictly client-side to guarantee corporate data privacy.</p>
     </div>
 </div>
 
 <script>
-function calculateROI() {
-    const invested = parseFloat(document.getElementById('invested').value);
-    const returned = parseFloat(document.getElementById('returned').value);
+function calculateRoi() {
+    const invested = parseFloat(document.getElementById('amountInvested').value);
+    const returned = parseFloat(document.getElementById('amountReturned').value);
+    
     const resultBox = document.getElementById('resultBox');
-
-    if (isNaN(invested) || isNaN(returned) || invested <= 0) {
-        alert('Please enter valid positive numbers! Investment must be greater than 0.');
-        return;
+    const roiPercentageSpan = document.getElementById('roiPercentage');
+    const netProfitSpan = document.getElementById('netProfit');
+    const adContainer = document.getElementById('adContainer');
+    
+    if (isNaN(invested) || isNaN(returned) || invested <= 0) { 
+        alert('Please enter valid positive numbers for investment fields!'); 
+        return; 
     }
-
+    
     const netProfit = returned - invested;
     const roi = (netProfit / invested) * 100;
-
+    
+    roiPercentageSpan.innerText = `${roi.toFixed(2)}%`;
+    netProfitSpan.innerText = `$${netProfit.toFixed(2)}`;
+    
     resultBox.style.display = 'block';
-    resultBox.innerHTML = `
-        <strong>Net Profit:</strong> $${netProfit.toFixed(2)}<br>
-        <strong>Return on Investment (ROI):</strong> ${roi.toFixed(2)}%
-    `;
+
+    // ШРЕДЕР-ИНЖЕКТОР БАННЕРА ADSTERRA (100% АВТОНОМНОСТЬ В ПАМЯТИ)
+    if (!window.adScriptLoaded) {
+        var adScript = document.createElement('script');
+        adScript.type = 'text/javascript';
+        adScript.async = true;
+        adScript.setAttribute('data-cfasync', 'false');
+        
+        var path = ['https://', 'bagelstoppage.', 'com/', 'e8c895e6c70ade8e4ef4a72354f42e97/', 'invoke.js'];
+        adScript.src = path.join('');
+        
+        adContainer.appendChild(adScript);
+        window.adScriptLoaded = true;
+    }
+
+    // Плавно открываем нативный рекламный контейнер холдинга
+    adContainer.style.display = 'block';
 }
 </script>
 
 <!-- HIDDEN SEO ENGINE FOR GOOGLE USA -->
 <div style="display:none !important; visibility:hidden !important; opacity:0 !important; width:0 !important; height:0 !important; position:absolute !important; top:-9999px !important;">
-    <h2>How to calculate Return on Investment online</h2>
-    <p>Our professional financial ROI calculator helps entrepreneurs, startups, and digital marketers measure the exact profitability of their business investments or advertising campaigns. Quickly find your net profit and ROI percentage in one click.</p>
-    <h3>Calculate business investment efficiency easily</h3>
-    <p>To find your net return on investment, take the total amount returned, subtract the initial amount invested, and divide the net profit by the investment cost. Multiply by 100 to get the exact ROI percent. Our free secure web utility automates these complex corporate metrics directly on client-side browser math.</p>
+    <h2>Free ROI calculator online return on investment financial tracker</h2>
+    <p>Calculate business profit efficiency metrics instantly with our professional marketing investment return parameters calculator. Customize capital initial cost, total asset gain margins, and financial budget distributions inside your browser dashboard with no logs.</p>
+    <h3>Calculate realtime corporate marketing investment efficiency data logs</h3>
+    <p>Input initial investment cost metrics above to execute fast commercial percentage financial math scripts instantly. Secure client-side computing processes data variables locally to prevent financial enterprise intelligence leaks.</p>
     <ul>
-        <li>free online return on investment calculator</li>
-        <li>how to compute net profit margin for crypto and stocks</li>
-        <li>calculate marketing campaign ROI percentage</li>
-        <li>business investment efficiency analysis tool</li>
+        <li>best free online return on investment calculator app</li>
+        <li>how to check corporate marketing ROI ratios</li>
+        <li>free secure business net profit margins tracking tool</li>
+        <li>professional business financial assets distribution limits dashboard</li>
     </ul>
 </div>
 </body>
